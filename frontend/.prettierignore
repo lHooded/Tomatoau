@@ -1,0 +1,14 @@
+# Package Managers
+package-lock.json
+pnpm-lock.yaml
+yarn.lock
+bun.lock
+bun.lockb
+
+# Miscellaneous
+/static/
+
+# Generated from the backend's OpenAPI schema (npm run gen:api);
+# keep byte-identical to the generator's output.
+/src/lib/api.generated.ts
+/openapi.json

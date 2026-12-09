@@ -1,0 +1,166 @@
+:root {
+	--bg: #fafafa;
+	--fg: #1a1a1a;
+	--fg-muted: #6b7280;
+	--surface: #ffffff;
+	--border: #e5e7eb;
+	--accent: #2563eb;
+	--accent-hover: #1d4ed8;
+	--error: #dc2626;
+	--error-bg: #fef2f2;
+	--success: #16a34a;
+	--success-bg: #f0fdf4;
+	--mono: 'SF Mono', 'Cascadia Code', 'Fira Code', 'Consolas', monospace;
+	--sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+	--radius: 4px;
+	--highlight-fill: #fde68a;
+	--highlight-stroke: #d97706;
+}
+
+*,
+*::before,
+*::after {
+	box-sizing: border-box;
+	margin: 0;
+	padding: 0;
+}
+
+html {
+	font-family: var(--sans);
+	color: var(--fg);
+	background: var(--bg);
+	line-height: 1.5;
+	-webkit-font-smoothing: antialiased;
+}
+
+body {
+	min-height: 100dvh;
+}
+
+a {
+	color: var(--accent);
+	text-decoration: none;
+}
+
+a:hover {
+	text-decoration: underline;
+}
+
+button {
+	font-family: inherit;
+	font-size: inherit;
+	cursor: pointer;
+	border: 1px solid var(--border);
+	border-radius: var(--radius);
+	background: var(--surface);
+	color: var(--fg);
+	padding: 6px 14px;
+	transition:
+		background 0.1s,
+		border-color 0.1s;
+}
+
+button:hover {
+	border-color: var(--fg-muted);
+}
+
+button.primary {
+	background: var(--accent);
+	color: #fff;
+	border-color: var(--accent);
+}
+
+button.primary:hover {
+	background: var(--accent-hover);
+	border-color: var(--accent-hover);
+}
+
+button:disabled {
+	opacity: 0.6;
+	cursor: not-allowed;
+}
+
+input,
+textarea {
+	font-family: inherit;
+	font-size: inherit;
+	border: 1px solid var(--border);
+	border-radius: var(--radius);
+	padding: 6px 10px;
+	background: var(--surface);
+	color: var(--fg);
+	outline: none;
+	transition: border-color 0.1s;
+}
+
+input:focus,
+textarea:focus {
+	border-color: var(--accent);
+}
+
+input:focus-visible,
+textarea:focus-visible,
+button:focus-visible,
+a:focus-visible {
+	outline: 2px solid var(--accent);
+	outline-offset: 2px;
+}
+
+code,
+pre {
+	font-family: var(--mono);
+}
+
+.sr-only {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	padding: 0;
+	margin: -1px;
+	overflow: hidden;
+	clip: rect(0, 0, 0, 0);
+	white-space: nowrap;
+	border: 0;
+}
+
+.stacked-form {
+	display: flex;
+	flex-direction: column;
+	gap: 16px;
+}
+
+.stacked-form label {
+	display: flex;
+	flex-direction: column;
+	gap: 6px;
+	font-size: 14px;
+	font-weight: 500;
+}
+
+.stacked-form label input,
+.stacked-form label textarea,
+.stacked-form label select {
+	font-weight: 400;
+}
+
+.stacked-form label textarea {
+	resize: vertical;
+}
+
+.form-error {
+	font-size: 14px;
+	color: var(--error);
+	background: var(--error-bg);
+	padding: 8px 12px;
+	border-radius: var(--radius);
+}
+
+.form-actions {
+	display: flex;
+	align-items: center;
+	gap: 16px;
+}
+
+.form-actions a {
+	font-size: 14px;
+}
